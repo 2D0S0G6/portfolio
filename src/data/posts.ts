@@ -8,6 +8,25 @@ import type { Post } from '@/types';
  */
 const featuredPosts: readonly Post[] = [
   {
+    id: 'zerodha-missing-auth-lesson',
+    title: 'One forgotten auth guard, and why an API key is not login',
+    date: '2026-12-26',
+    read: '5 min',
+    tags: ['bug-bounty', 'web-security', 'access-control', 'cwe-306'],
+    excerpt:
+      'Notes from a valid (duplicate) Missing Authentication finding on the Zerodha Partner Platform Bug Bounty Program via Com Olho — awarded a Certificate of Achievement. Endpoint details withheld responsibly.',
+    body: [
+      'My first traditional web bug bounty report on Com Olho came back accepted as a valid duplicate and earned a Certificate of Achievement on the Zerodha Partner Platform Bug Bounty Program. Even without a payout, walking one real finding all the way from discovery to manual Burp Suite verification to triage taught me more than a dozen lab boxes.',
+      'For responsible disclosure, I am leaving out the exact endpoint path, backend host, keys, and reproduction requests. What matters is the pattern itself, because it is one of the most common mistakes in modern web APIs.',
+      'The application had a clean separation between its frontend SPA and a backend API. Reading profile data worked the way it should: without a valid Bearer JWT, the server rejected the request with 401 Unauthorized. Calling a nearby state-changing user-preference endpoint without any Authorization header at all — or even with a malformed fake token — returned 200 OK and persisted the change.',
+      'That contrast is the whole lesson. The frontend sent an x-api-key header with every request, which can look like protection at first glance. It is not. Any key shipped inside a public JavaScript bundle identifies the client application, never the user. Proving that with a simple control request — same public API key, no JWT, hitting the profile read endpoint and getting 401 — makes the root cause unmistakable.',
+      'The blast radius was genuinely bounded: the identifier in the path was a random UUIDv4 rather than a guessable sequential integer, the route only changed a single boolean notification preference, and CORS blocked arbitrary third-party origins in a browser. Testing stayed strictly on my own account, verified the state change, and reverted it immediately afterward.',
+      'Those same boundaries explain why triage cares about honest impact statements. Calling a preference-toggle bug "account takeover" wastes everyone\'s time and loses credibility. Framing it accurately as Missing Authentication (CWE-306) — with a clear control test, measured impact, and a simple remediation (attach the same auth middleware as the read route and derive the user ID from the verified token rather than the URL path) — is what earns respect from a security team.',
+      'The other takeaway was practical: duplicates happen on high-engagement targets, especially with common patterns like forgotten auth middleware on preference or unsubscribe routes. The exact same mistake shows up on higher-impact endpoints across the web — exports, documents, profile edits, billing, invites — and learning to spot the asymmetry between guarded and unguarded sibling routes is how you move from low-severity findings to higher-impact ones.',
+      'Certificate verified via Com Olho (ID: 6be50bbc-ed01-4f02-b6e6-5142e176505f).',
+    ],
+  },
+  {
     id: 'ten-guardrail-jailbreaks',
     title: 'Ten guardrail jailbreaks, ninety-six tries',
     date: '2026-09-28',
