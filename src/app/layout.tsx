@@ -81,7 +81,10 @@ const personJsonLd = {
   description: site.description,
   knowsAbout: [
     'AI Security',
-    'IoT Security',
+    'Agentic AI Security',
+    'Web Security',
+    'Cloud Security',
+    'Security Automation',
     'Prompt Injection',
     'Vulnerability Research',
     'Digital Forensics',

@@ -6,10 +6,10 @@ export const site = {
   wordmark: '2D0S0G6',
   /** Short mono initials shown in the navbar. */
   initials: 'DSG',
-  role: 'Security Researcher · AI & IoT Security',
-  tagline: 'Building security solutions at the intersection of AI, cloud security, and practical engineering.',
+  role: 'Security Researcher · Agentic AI, Web & Cloud Security',
+  tagline: 'Building security solutions across agentic AI, web, cloud security, and automation.',
   description:
-    'Portfolio of Deepak S G — cybersecurity researcher and engineer working on AI security, IoT security, and vulnerability research.',
+    'Portfolio of Deepak S G — cybersecurity researcher and engineer focused on agentic AI, web, cloud security, and automation.',
   /** Used for canonical URLs and Open Graph. Override with NEXT_PUBLIC_SITE_URL. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://deepaksg.vercel.app',
 } as const;

@@ -131,6 +131,7 @@ export interface Honor {
   /** Omit when the honor carried no award. */
   amount?: string;
   desc: string;
+  links?: readonly { label: string; href: string }[];
 }
 
 export interface Contact {

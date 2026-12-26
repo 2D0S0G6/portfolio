@@ -29,6 +29,21 @@ export function Honors() {
           </h2>
           <p className="text-dim mt-2 text-sm tracking-[0.02em]">{honor.org}</p>
           <p className="text-dim mt-[18px] max-w-[58ch] text-[15.5px] leading-[1.7]">{honor.desc}</p>
+          {honor.links && honor.links.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-3">
+              {honor.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-line text-dim hover:text-text border px-[9px] py-[5px] font-mono text-[10px] tracking-[0.12em] uppercase transition-colors"
+                >
+                  {link.label} ↗
+                </a>
+              ))}
+            </div>
+          )}
         </SplitRow>
       ))}
     </Section>

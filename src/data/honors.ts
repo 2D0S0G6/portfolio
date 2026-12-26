@@ -3,6 +3,20 @@ import type { Honor } from '@/types';
 /** `amount` is omitted where the honor carried no award — the pill hides itself. */
 export const honors: readonly Honor[] = [
   {
+    title: 'Zerodha — Partner Platform Bug Bounty Program',
+    org: 'Zerodha Broking Limited (via Com Olho)',
+    date: 'Dec 2026',
+    amount: 'Certificate of Achievement',
+    desc: 'Identified and responsibly disclosed a Missing Authentication / Broken Access Control (CWE-306) vulnerability affecting a user-preference API endpoint on Varsity Live. Accepted as a valid report (duplicate) and awarded a Certificate of Achievement. Technical details and endpoint paths are withheld responsibly.',
+    links: [
+      { label: 'View Certificate', href: '/certificates/zerodha-comolho-certificate.pdf' },
+      {
+        label: 'Verify on Com Olho',
+        href: 'https://cyber.comolho.com/verify-certificate/6be50bbc-ed01-4f02-b6e6-5142e176505f/',
+      },
+    ],
+  },
+  {
     title: 'Mozilla 0DIN Bug Bounty Program',
     org: 'Mozilla',
     date: 'Mar 2026 — Sep 2026',
